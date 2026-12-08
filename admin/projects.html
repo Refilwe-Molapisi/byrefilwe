@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects, Refilwe Administration</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell" data-admin-shell>
+    <main class="admin-main">
+      <h1>Projects</h1>
+      <p class="admin-sub">Production workflow, fees, deposits and deadlines. The outstanding balance is calculated automatically.</p>
+      <div class="admin-toolbar">
+        <input type="search" data-search placeholder="Search project name or reference" aria-label="Search projects">
+        <select data-status-filter aria-label="Filter by status">
+          <option value="">All statuses</option>
+        </select>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn--primary" data-new-project>New project</button>
+        <button type="button" class="btn btn--outline" data-refresh>Refresh</button>
+      </div>
+      <div id="projects-root"></div>
+    </main>
+  </div>
+
+  <script type="module" src="/assets/js/admin/projects.js"></script>
+</body>
+</html>

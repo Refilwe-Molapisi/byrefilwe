@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work With Me, Voiceover Enquiries, Refilwe</title>
+  <meta name="description" content="Commission voiceover work from Refilwe. Tell the studio about the project, the script and the timeline, and receive a considered quote.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <header class="site-header" data-header></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero--rule">
+        <div>
+          <h1>Work with me</h1>
+          <p class="lede measure-tight muted">Tell the studio about the project. The more the form knows about the script, the usage and the timeline, the faster a considered quote arrives.</p>
+        </div>
+        <div>
+          <a class="text-link" href="/portfolio">Listen to samples first</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How a project moves forward</h2>
+          <p>Three straightforward steps, from first contact to final audio.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="process-step__num">Step 01</span>
+            <h3>Tell me about the project</h3>
+            <p>Send the brief through the enquiry form below, with the script attached if it exists. Include where the audio will be used and when it is needed.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">Step 02</span>
+            <h3>Quote and agreement</h3>
+            <p>The studio responds with a quote covering the read, the revisions and the usage, plus a realistic timeline. Work begins once the terms are confirmed.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">Step 03</span>
+            <h3>Recording and delivery</h3>
+            <p>The project is recorded, edited and delivered in the agreed formats, with one round of included revisions to land the read exactly where it should be.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head">
+          <h2>Project enquiry</h2>
+          <p>Fields marked with an asterisk are required. Everything shared here stays between the studio and the project.</p>
+        </div>
+
+        <div class="form-panel">
+          <form data-enquiry-form data-mode="full" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Full name <span class="req">*</span></label>
+                <input type="text" id="f-name" name="fullName" autocomplete="name" required>
+                <p class="field-error" data-error-for="fullName" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email address <span class="req">*</span></label>
+                <input type="email" id="f-email" name="email" autocomplete="email" required>
+                <p class="field-error" data-error-for="email" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-org">Organisation or company</label>
+                <input type="text" id="f-org" name="organisation" autocomplete="organization">
+                <p class="field-error" data-error-for="organisation" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-type">Project type <span class="req">*</span></label>
+                <select id="f-type" name="projectType" required>
+                  <option value="">Choose a type</option>
+                  <option>Commercial or advertising</option>
+                  <option>Corporate narration</option>
+                  <option>E-learning or educational</option>
+                  <option>Documentary or storytelling</option>
+                  <option>IVR or telephone</option>
+                  <option>Something else</option>
+                </select>
+                <p class="field-error" data-error-for="projectType" role="alert"></p>
+              </div>
+              <div class="field field--full">
+                <label for="f-desc">Project description <span class="req">*</span></label>
+                <textarea id="f-desc" name="projectDescription" rows="5" required placeholder="What is being produced, who is the audience, and what feeling should the read carry?"></textarea>
+                <p class="field-error" data-error-for="projectDescription" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-script">Script availability <span class="req">*</span></label>
+                <select id="f-script" name="scriptAvailable" required>
+                  <option value="">Choose an option</option>
+                  <option>Script is ready</option>
+                  <option>Script is in progress</option>
+                  <option>Script does not exist yet</option>
+                </select>
+                <p class="field-error" data-error-for="scriptAvailable" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-usage">Intended usage <span class="req">*</span></label>
+                <select id="f-usage" name="intendedUsage" required>
+                  <option value="">Choose a usage</option>
+                  <option>Online and digital only</option>
+                  <option>Broadcast, national</option>
+                  <option>Broadcast, regional</option>
+                  <option>Internal business use</option>
+                  <option>IVR and telephony</option>
+                  <option>All media, worldwide</option>
+                  <option>Other, described above</option>
+                </select>
+                <p class="field-error" data-error-for="intendedUsage" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-words">Approximate script length, in words</label>
+                <input type="number" id="f-words" name="estimatedWordCount" min="0" placeholder="For example, 500">
+                <p class="field-hint">Rough figures are fine. About 150 words is one minute of finished audio.</p>
+              </div>
+              <div class="field">
+                <label for="f-duration">Or approximate finished duration</label>
+                <input type="text" id="f-duration" name="estimatedDuration" placeholder="For example, 3 minutes">
+                <p class="field-error" data-error-for="estimatedDuration" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="f-date">Preferred delivery date</label>
+                <input type="date" id="f-date" name="preferredDeliveryDate">
+              </div>
+              <div class="field field--full">
+                <label for="f-add">Additional information</label>
+                <textarea id="f-add" name="additionalInformation" rows="3" placeholder="Reference reads you like, pronunciation notes, formats required, anything else useful."></textarea>
+              </div>
+              <div class="field field--full">
+                <div class="file-drop">
+                  <strong>Attach the script or a project brief</strong>
+                  <input type="file" name="attachments" multiple aria-describedby="f-file-hint" accept=".pdf,.doc,.docx,.txt,.rtf,.md,.mp3,.wav,.m4a,.aac,.ogg">
+                  <p class="field-hint" id="f-file-hint">Up to 3 files, 10 MB each. Documents and audio are both welcome.</p>
+                  <ul class="file-list" data-file-list="true" data-file-list-container></ul>
+                  <p class="field-error" data-file-problems></p>
+                </div>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn--primary" type="submit">Send the enquiry</button>
+              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--slate cta-band">
+      <div class="container">
+        <h2>Prefer to talk through the project first?</h2>
+        <p>The contact page lists the ways to reach the studio directly.</p>
+        <a class="btn btn--light" href="/contact">Go to the contact page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <script type="module">
+    import '/assets/js/site.js';
+    import { initEnquiryForms } from '/assets/js/enquiry-form.js';
+
+    initEnquiryForms();
+
+    // Pre-select the project type when arriving from a service page link.
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type');
+    if (type) {
+      const select = document.getElementById('f-type');
+      if (select) {
+        const match = Array.from(select.options).find((o) => o.value === type);
+        if (match) select.value = type;
+      }
+    }
+  </script>
+</body>
+</html>

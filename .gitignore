@@ -1,0 +1,9 @@
+skills/
+node_modules/
+.vercel/
+scripts/
+download/
+upload/
+.DS_Store
+*.log
+.env

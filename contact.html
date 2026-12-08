@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Refilwe, Voiceover Artist</title>
+  <meta name="description" content="Contact Refilwe for voiceover enquiries: business enquiry route, social profiles and a simple contact form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <header class="site-header" data-header></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero--rule">
+        <div>
+          <h1>Contact</h1>
+          <p class="lede measure-tight muted">Business enquiries, project questions and everything in between. The fastest route is the enquiry form below.</p>
+        </div>
+        <div>
+          <a class="text-link" href="/work-with-me">Full project enquiry form</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div>
+          <ul class="contact-info">
+            <li>
+              <h3>Email</h3>
+              <p><span class="ph" title="Placeholder, replace with the studio email address">Email address to be added</span></p>
+            </li>
+            <li>
+              <h3>Telephone</h3>
+              <p><span class="ph" title="Placeholder, replace with the studio telephone number">Telephone number to be added</span></p>
+            </li>
+            <li>
+              <h3>Based in</h3>
+              <p>South Africa. Working with clients locally and internationally, with remote sessions as the default.</p>
+            </li>
+            <li>
+              <h3>Response approach</h3>
+              <p>Every enquiry is read personally. Quotes are considered rather than automatic, so allow a short while for a considered reply.</p>
+            </li>
+          </ul>
+          <div class="social-row" id="contact-social" style="margin-top: 2rem;">
+            <!-- social links injected by site.js -->
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <h2>Simple message</h2>
+          <p class="muted">For a detailed project request, the <a href="/work-with-me">full enquiry form</a> captures everything the studio needs to quote.</p>
+          <form data-enquiry-form data-mode="simple" novalidate>
+            <div class="form-grid" style="grid-template-columns: minmax(0, 1fr);">
+              <div class="field">
+                <label for="c-name">Full name <span class="req">*</span></label>
+                <input type="text" id="c-name" name="fullName" autocomplete="name" required>
+                <p class="field-error" data-error-for="fullName" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="c-email">Email address <span class="req">*</span></label>
+                <input type="email" id="c-email" name="email" autocomplete="email" required>
+                <p class="field-error" data-error-for="email" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="c-msg">Message <span class="req">*</span></label>
+                <textarea id="c-msg" name="message" rows="5" required placeholder="How can the studio help?"></textarea>
+                <p class="field-error" data-error-for="message" role="alert"></p>
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn--primary" type="submit">Send the message</button>
+              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <script type="module">
+    import '/assets/js/site.js';
+    import { socialRow } from '/assets/js/site.js';
+    import { initEnquiryForms } from '/assets/js/enquiry-form.js';
+
+    initEnquiryForms();
+    document.getElementById('contact-social').innerHTML = socialRow();
+  </script>
+</body>
+</html>

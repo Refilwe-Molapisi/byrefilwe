@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voiceover Services, Refilwe</title>
+  <meta name="description" content="Voiceover services: commercial and advertising, corporate narration, e-learning, documentary storytelling and IVR telephone recordings, with sample audio and enquiry routes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <header class="site-header" data-header></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero--rule">
+        <div>
+          <h1>Services</h1>
+          <p class="lede measure-tight muted">Five focused areas of voice work. Each section explains what is recorded, where it is used and how the studio approaches the read.</p>
+        </div>
+        <div>
+          <a class="text-link" href="#commercial">Browse the services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="service-blocks">
+      <div class="container" id="services-container"></div>
+    </section>
+
+    <section class="section section--slate cta-band">
+      <div class="container">
+        <h2>Not sure which service fits the project?</h2>
+        <p>Describe the script and the intended use in the enquiry form. The studio will advise on the right approach, the timeline and the cost before any commitment.</p>
+        <a class="btn btn--gold" href="/work-with-me">Start an enquiry</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <script type="module">
+    import { createAudioPlayer } from '/assets/js/audio-player.js';
+    import { SERVICES, sampleById, PLACEHOLDER_NOTE } from '/assets/js/data.js';
+    import '/assets/js/site.js';
+
+    const container = document.getElementById('services-container');
+    SERVICES.forEach((svc) => {
+      const block = document.createElement('article');
+      block.className = 'service-block';
+      block.id = svc.slug;
+
+      const num = document.createElement('div');
+      num.className = 'service-block__num';
+      num.textContent = svc.num;
+      num.setAttribute('aria-hidden', 'true');
+
+      const body = document.createElement('div');
+      body.className = 'service-block__body';
+
+      const apps = svc.applications.map((a) => `<li>${a}</li>`).join('');
+      const sample = sampleById(svc.sample);
+      const playerWrap = document.createElement('div');
+      playerWrap.className = 'service-sample';
+      playerWrap.innerHTML = '<p>Related audio sample</p>';
+      playerWrap.appendChild(createAudioPlayer({
+        src: sample.src,
+        title: sample.title,
+        category: 'Sample',
+        note: PLACEHOLDER_NOTE,
+        compact: true
+      }).root);
+
+      body.innerHTML = `
+        <h2>${svc.title}</h2>
+        <p>${svc.description}</p>
+        <ul class="service-applications" aria-label="Common applications">${apps}</ul>
+        <div class="service-actions">
+          <a class="btn btn--primary" href="/work-with-me?type=${encodeURIComponent(svc.enquiryType)}">Enquire about this service</a>
+          <a class="btn btn--outline" href="/portfolio?category=${svc.slug === 'ivr' ? 'ivr' : svc.slug}">More samples</a>
+        </div>`;
+      body.insertBefore(playerWrap, body.querySelector('.service-actions'));
+
+      block.appendChild(num);
+      block.appendChild(body);
+      container.appendChild(block);
+    });
+  </script>
+</body>
+</html>

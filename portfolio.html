@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio, Voiceover Samples by Refilwe</title>
+  <meta name="description" content="Listen to Refilwe's voiceover portfolio: commercial, corporate, educational, documentary, IVR and other creative work, with a custom waveform player.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <header class="site-header" data-header></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero--rule">
+        <div>
+          <h1>Portfolio</h1>
+          <p class="lede measure-tight muted">Explore the catalogue by category, play any sample and hear how the voice moves between styles. New recordings are added as they are mastered and cleared for publication.</p>
+        </div>
+        <div>
+          <a class="text-link" href="/work-with-me">Request a custom read</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cat-nav" id="cat-nav" role="group" aria-label="Filter samples by category"></div>
+        <div id="sample-list"></div>
+        <div id="portfolio-empty" class="note-strip" hidden>
+          <p><strong>No samples yet.</strong> Recordings for this category will appear here once they are published. If you need something specific, <a href="/work-with-me">start an enquiry</a>.</p>
+        </div>
+        <div class="note-strip" style="margin-top: 2.5rem;">
+          <p><strong>About these recordings:</strong> the samples below are clearly labelled placeholder tracks used to demonstrate the listening experience while the catalogue is being built. Each placeholder will be replaced by a real, production ready recording. When the Supabase backend is connected, this page reads its samples directly from the database and new uploads appear here automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--slate cta-band">
+      <div class="container">
+        <h2>Heard something close to what the project needs?</h2>
+        <p>Send the script and the brief. A short custom demo against your own words is often the fastest way to decide.</p>
+        <a class="btn btn--gold" href="/work-with-me">Start an enquiry</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <script type="module" src="/assets/js/portfolio.js"></script>
+</body>
+</html>

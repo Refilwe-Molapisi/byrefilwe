@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator sign in, Refilwe</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <a class="wordmark" href="/" aria-label="Refilwe, back to the website">
+        <span class="wordmark__name">REFILWE.</span>
+        <span class="wordmark__tag">Administration</span>
+      </a>
+      <h1>Administrator sign in</h1>
+      <p class="muted">Access is limited to the business owner. There is no public registration on this site.</p>
+      <form id="login-form" novalidate>
+        <div class="field" style="margin-bottom: 1rem;">
+          <label for="l-email">Email address</label>
+          <input type="email" id="l-email" name="email" autocomplete="username" required>
+        </div>
+        <div class="field" style="margin-bottom: 1.4rem;">
+          <label for="l-pass">Password</label>
+          <input type="password" id="l-pass" name="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--primary" type="submit" style="width:100%;">Sign in</button>
+        <p class="form-status" id="login-status" role="alert" aria-live="polite" style="margin-top: 1rem;"></p>
+      </form>
+      <div id="login-extra"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { checkExistingSession, isConfigured } from '/assets/js/admin/auth.js';
+    import { setupNote } from '/assets/js/admin/admin-ui.js';
+
+    const statusEl = document.getElementById('login-status');
+    const form = document.getElementById('login-form');
+    const extra = document.getElementById('login-extra');
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('error') === 'denied') {
+      statusEl.dataset.state = 'error';
+      statusEl.textContent = 'This account does not have administrative access.';
+    }
+
+    if (!isConfigured()) {
+      form.hidden = true;
+      extra.appendChild(setupNote());
+    } else {
+      const existing = await checkExistingSession();
+      if (existing && existing.session && existing.profile && existing.profile.role === 'admin') {
+        const next = params.get('next') || '/admin/';
+        window.location.replace(next.startsWith('/') ? next : '/admin/');
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusEl.dataset.state = 'busy';
+        statusEl.textContent = 'Signing in.';
+        const email = form.email.value.trim();
+        const password = form.password.value;
+        if (!email || !password) {
+          statusEl.dataset.state = 'error';
+          statusEl.textContent = 'Please enter the email address and password.';
+          return;
+        }
+        try {
+          const { supabase } = await checkExistingSession();
+          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) {
+            statusEl.dataset.state = 'error';
+            statusEl.textContent = 'Sign in failed. Check the credentials and try again.';
+            return;
+          }
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('id, role')
+            .eq('id', data.user.id)
+            .single();
+          if (!profile || profile.role !== 'admin') {
+            await supabase.auth.signOut();
+            statusEl.dataset.state = 'error';
+            statusEl.textContent = 'This account does not have administrative access.';
+            return;
+          }
+          const next = params.get('next') || '/admin/';
+          window.location.replace(next.startsWith('/') ? next : '/admin/');
+        } catch (err) {
+          statusEl.dataset.state = 'error';
+          statusEl.textContent = 'Sign in failed. Please try again in a moment.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
