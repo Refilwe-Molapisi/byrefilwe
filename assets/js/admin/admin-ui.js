@@ -6,9 +6,12 @@ const ADMIN_LINKS = [
   { href: '/admin/', label: 'Overview', key: 'overview' },
   { href: '/admin/enquiries', label: 'Enquiries', key: 'enquiries' },
   { href: '/admin/quotations', label: 'Quotations', key: 'quotations' },
+  { href: '/admin/payments', label: 'Payments', key: 'payments' },
   { href: '/admin/clients', label: 'Clients', key: 'clients' },
   { href: '/admin/projects', label: 'Projects', key: 'projects' },
-  { href: '/admin/portfolio', label: 'Portfolio', key: 'portfolio' }
+  { href: '/admin/portfolio', label: 'Portfolio', key: 'portfolio' },
+  { href: '/admin/products', label: 'Shop products', key: 'products' },
+  { href: '/admin/orders', label: 'Shop orders', key: 'orders' }
 ];
 
 export function el(html) {

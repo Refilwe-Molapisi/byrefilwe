@@ -390,6 +390,7 @@ h4 { font-size: 1.12rem; }
 }
 .chip--gold { border-color: var(--gold); color: var(--boysenberry); }
 .chip--slate { background: var(--slate); border-color: var(--slate); color: var(--paper); }
+.chip--crimson { border-color: var(--crimson); color: var(--boysenberry); }
 
 /* Signature audio player ------------------------------------------------------------------ */
 
@@ -500,6 +501,110 @@ h4 { font-size: 1.12rem; }
 .product-card__meta li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.86rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
 .product-card__meta li span:first-child { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--slate); align-self: center; }
 .product-card .rx-player { margin-top: auto; }
+.shop-licence-field { margin-top: 0.2rem; }
+.shop-licence-field select { width: 100%; }
+
+/* Licence terms and checkout modal ------------------------------------------------- */
+
+.licence-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; margin-top: 1.6rem; }
+.licence-term { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: 1.5rem 1.5rem 1.3rem; }
+.licence-term h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.licence-term h3 .muted { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.licence-term p { margin: 0.4rem 0 0; font-size: 0.92rem; color: var(--ink); }
+.licence-term__label { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem !important; color: var(--slate) !important; margin-top: 1rem !important; }
+
+.shop-modal-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(32, 35, 35, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.2rem;
+}
+.shop-modal {
+  background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  width: min(560px, 100%); max-height: min(90vh, 720px); display: flex; flex-direction: column;
+}
+.shop-modal__head {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  background: var(--slate); color: var(--paper); padding: 1rem 1.4rem;
+}
+.shop-modal__head h2 { margin: 0; font-size: 1.05rem; letter-spacing: 0.1em; color: var(--paper); }
+.shop-modal__close {
+  background: transparent; border: 1px solid var(--line-light); color: var(--paper);
+  padding: 0.35em 0.9em; font-family: var(--font-body); font-size: 0.8rem; cursor: pointer;
+  border-radius: var(--radius);
+}
+.shop-modal__close:hover { border-color: var(--gold); color: var(--gold); }
+.shop-modal__body { padding: 1.4rem; overflow-y: auto; }
+.shop-modal__summary { margin: 0 0 1.2rem; border-top: 1px solid var(--line); }
+.shop-modal__summary div {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-size: 0.92rem;
+}
+.shop-modal__summary dt { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--slate); align-self: center; }
+.shop-modal__summary dd { margin: 0; text-align: right; }
+.shop-modal__body .field { margin-bottom: 1rem; }
+.shop-modal__body .confirm-row input { width: 18px; height: 18px; }
+.shop-modal__body .confirm-row label { font-size: 0.88rem; }
+.shop-modal__actions { margin-top: 1.2rem; }
+.shop-modal__actions .btn { width: 100%; }
+
+@media (max-width: 900px) {
+  .licence-terms { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Order portal (shop/order) ------------------------------------------------------- */
+
+.order-state { max-width: 62ch; }
+.order-state h2 { margin-bottom: 0.4rem; }
+.order-lookup { display: grid; gap: 1rem; margin-top: 1.4rem; max-width: 460px; }
+.order-lookup__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.order-summary {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+  padding: 1.5rem 1.6rem; margin-bottom: 1.6rem;
+}
+.order-summary__head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.order-summary__head h2 { margin: 0 0 0.3rem; }
+.order-summary__head .muted { margin: 0; font-size: 0.92rem; }
+.order-summary__chips { display: flex; gap: 0.5rem; align-items: flex-start; flex-wrap: wrap; }
+.order-summary__items { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.order-summary__items li {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.92rem;
+}
+.order-paynow { margin-top: 1.3rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.order-paynow p { margin: 0 0 0.8rem; }
+
+.order-download {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--white);
+  padding: 1.5rem 1.6rem; margin-bottom: 1.4rem;
+}
+.order-download__head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+.order-download__head h3 { margin: 0; font-size: 1.05rem; }
+.order-download__actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1.2rem; }
+
+.order-licence {
+  border: 1px solid var(--line); border-left: 3px solid var(--slate);
+  background: var(--paper); border-radius: var(--radius); padding: 1rem 1.2rem; margin-top: 1.1rem;
+}
+.order-licence h3 { margin: 0 0 0.6rem; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); }
+.order-licence__row {
+  display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 1rem;
+  padding: 0.45rem 0; border-bottom: 1px dotted var(--line); font-size: 0.9rem;
+}
+.order-licence__row:last-child { border-bottom: 0; }
+.order-licence__row span:first-child { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--slate); padding-top: 0.2em; }
+.order-footer-note { color: var(--grey); font-size: 0.88rem; margin-top: 0.4rem; }
+
+.note-strip {
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--white); padding: 1.1rem 1.4rem; max-width: 62ch; font-size: 0.94rem;
+}
+
+@media (max-width: 640px) {
+  .order-licence__row { grid-template-columns: 1fr; gap: 0.2rem; }
+  .order-licence__row span:first-child { padding-top: 0.3em; }
+}
 
 /* Contact ----------------------------------------------------------------------------------------- */
 

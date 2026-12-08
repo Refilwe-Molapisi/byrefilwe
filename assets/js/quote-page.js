@@ -3,8 +3,10 @@
  * Validates the secure link through the quotation-public-action edge
  * function, renders the branded document and runs the acceptance workflow:
  * an explicit confirmation checkbox, accept, request a revision or decline
- * with optional feedback. All state changes happen server side; the client
- * can never alter pricing or terms.
+ * with optional feedback. Once a quotation is accepted, the page offers the
+ * Paystack checkout for the deposit (and the balance once the deposit is
+ * settled); the amount and type are decided server side. All state changes
+ * happen server side; the client can never alter pricing or terms.
  */
 import { callPublicFunction } from '/assets/js/supabase.js';
 import { renderQuotationHtml, downloadQuotationPdf, formatMoney } from '/assets/js/quotation-document.js';
@@ -18,6 +20,10 @@ function readToken() {
   if (segments.length >= 2 && segments[0] === 'quote') return segments[1];
   const params = new URLSearchParams(window.location.search);
   return params.get('token') || '';
+}
+
+function returnedFromPayment() {
+  return new URLSearchParams(window.location.search).get('payment') === 'success';
 }
 
 function setStatePanel({ heading, message }) {
@@ -34,7 +40,7 @@ function statusBanner(status, q) {
     return `
       <div class="quote-banner quote-banner--accepted">
         <strong>This quotation has been accepted.</strong>
-        <p>The studio has been notified. The deposit of ${q.depositDisplay} is due before production begins, and the studio will confirm scheduling and payment details with you shortly.</p>
+        <p>The studio has been notified. Pay the deposit of ${q.depositDisplay} below to secure your dates; production begins once it is settled.</p>
       </div>`;
   }
   if (status === 'Declined') {
@@ -47,12 +53,22 @@ function statusBanner(status, q) {
   return '';
 }
 
+function paymentReturnBanner() {
+  if (!returnedFromPayment()) return '';
+  return `
+    <div class="quote-banner quote-banner--accepted" data-payment-return>
+      <strong>Thank you, your payment has been submitted.</strong>
+      <p>The payment is being confirmed with the studio and a confirmation email will follow. You can safely leave this page; your quotation stays available at this link.</p>
+    </div>`;
+}
+
 function renderQuotation(payload) {
   const q = payload.quotation;
   const secureUrl = window.location.href.split('?')[0];
   q.depositDisplay = formatMoney(q.currency, q.depositAmount);
 
   root.innerHTML = `
+    ${paymentReturnBanner()}
     ${statusBanner(q.status, q)}
     ${renderQuotationHtml({
       quotation: {
@@ -107,6 +123,15 @@ function renderQuotation(payload) {
           <button type="button" class="btn btn--outline" data-revision>Request a revision</button>
           <button type="button" class="btn btn--outline" data-decline>Decline quotation</button>
         </div>
+      </div>
+    </section>` : ''}
+    ${q.status === 'Accepted' ? `
+    <section class="accept-panel no-print" data-pay-panel>
+      <h2>Pay online</h2>
+      <p class="muted" style="font-size: 0.95rem;">The deposit of ${q.depositDisplay} secures your project and starts production. Payment runs on Paystack's secure hosted checkout, and the studio is notified automatically the moment it settles. If the deposit has already been received, this opens the checkout for the outstanding balance.</p>
+      <div class="accept-actions">
+        <button type="button" class="btn btn--primary" data-pay-deposit>Pay deposit online</button>
+        <p class="form-status" data-pay-status role="status" aria-live="polite" style="align-self:center;"></p>
       </div>
     </section>` : ''}`;
 
@@ -200,6 +225,28 @@ function renderQuotation(payload) {
         renderQuotation(await fetchView());
       } catch (err) {
         setStatus(err.message || 'The decision could not be recorded.', 'error');
+      }
+    });
+  }
+
+  const payPanel = root.querySelector('[data-pay-panel]');
+  if (payPanel) {
+    const payBtn = payPanel.querySelector('[data-pay-deposit]');
+    const payStatus = payPanel.querySelector('[data-pay-status]');
+    payBtn.addEventListener('click', async () => {
+      payBtn.disabled = true;
+      payStatus.dataset.state = 'busy';
+      payStatus.textContent = 'Opening the secure checkout.';
+      try {
+        /* The server decides deposit or balance and returns the hosted
+           Paystack checkout address. */
+        const res = await callPublicFunction('create-paystack-checkout', { token: readToken() });
+        window.location.href = res.authorizationUrl;
+        return;
+      } catch (err) {
+        payStatus.dataset.state = 'error';
+        payStatus.textContent = err.message || 'The checkout could not be opened.';
+        payBtn.disabled = false;
       }
     });
   }

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payments, Refilwe Administration</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell" data-admin-shell>
+    <main class="admin-main">
+      <h1>Payments</h1>
+      <p class="admin-sub">Every Paystack transaction on the account: deposits, balances and shop orders, with reconciliation figures.</p>
+      <div class="stat-grid" data-stats style="grid-template-columns: repeat(4, minmax(0, 1fr));"></div>
+      <div class="admin-toolbar">
+        <input type="search" data-search placeholder="Search reference, client or payer email" aria-label="Search payments">
+        <select data-status-filter aria-label="Filter by status">
+          <option value="">All statuses</option>
+        </select>
+        <select data-type-filter aria-label="Filter by payment type">
+          <option value="">All types</option>
+        </select>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn--outline" data-refresh>Refresh</button>
+      </div>
+      <div id="payments-root"></div>
+    </main>
+  </div>
+
+  <script type="module" src="/assets/js/admin/payments.js"></script>
+</body>
+</html>

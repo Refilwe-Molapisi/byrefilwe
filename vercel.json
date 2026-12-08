@@ -3,7 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/quote/:token", "destination": "/quote.html" }
+    { "source": "/quote/:token", "destination": "/quote.html" },
+    { "source": "/shop/order", "destination": "/shop-order.html" }
   ],
   "headers": [
     {

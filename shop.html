@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Audio Shop, Refilwe</title>
-  <meta name="description" content="The Refilwe audio shop is in preparation: business audio kits, IVR packs, creator kits and corporate audio resources will be released here.">
+  <meta name="description" content="Ready made voiceover audio products with clear licence terms: business audio kits, IVR packs and creator kits, priced per licence tier.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fauna+One&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
       <div class="container page-hero--rule">
         <div>
           <h1>Audio shop</h1>
-          <p class="lede measure-tight muted">Ready made audio products for businesses and creators, built on the same recording standards as the commissioned work.</p>
+          <p class="lede measure-tight muted">Ready made audio products for businesses and creators, built on the same recording standards as the commissioned work. Every purchase names its licence before checkout.</p>
         </div>
         <div>
           <a class="text-link" href="/work-with-me">Commission custom audio instead</a>
@@ -29,23 +29,22 @@
 
     <section class="section">
       <div class="container">
-        <div class="shop-notice">
-          <p><strong>The shop is in preparation.</strong> Products shown below describe the planned catalogue so the structure is visible while the first collections are recorded and priced. Nothing is available for purchase yet, and no checkout exists on the site. When payment and product data are connected, real products with previews, prices and licences will appear here.</p>
-        </div>
+        <div class="shop-notice" id="shop-state" hidden><p></p></div>
 
         <div class="product-grid" id="product-grid"></div>
 
         <div class="section-head" style="margin-top: clamp(3rem, 6vw, 4.5rem);">
           <h2>Licensing, in plain terms</h2>
-          <p>Every product will state its licence clearly before purchase: where the audio may be used, for how long, and whether one business or multiple brands are covered. Commissioned projects follow the same principle, with usage agreed in writing before recording starts.</p>
+          <p>Every product states its licence before purchase: where the audio may be used, for how long, and whether one business or multiple brands are covered. The terms below are the ones recorded with your order at purchase time; the downloaded audio master always travels with the licence you bought.</p>
         </div>
+        <div class="licence-terms" id="licence-terms"></div>
       </div>
     </section>
 
     <section class="section section--slate cta-band">
       <div class="container">
-        <h2>Need audio before the shop opens?</h2>
-        <p>Commissioned recordings are available now. The studio will quote a custom project with the same turnaround care the shop products will follow.</p>
+        <h2>Need audio that is yours alone?</h2>
+        <p>Commissioned recordings are available now. The studio will quote a custom project with the same turnaround care the shop products follow.</p>
         <a class="btn btn--gold" href="/work-with-me">Start an enquiry</a>
       </div>
     </section>
@@ -53,41 +52,6 @@
 
   <footer class="site-footer" data-footer></footer>
 
-  <script type="module">
-    import { createAudioPlayer } from '/assets/js/audio-player.js';
-    import { PRODUCTS, sampleById, PLACEHOLDER_NOTE } from '/assets/js/data.js';
-    import '/assets/js/site.js';
-
-    const grid = document.getElementById('product-grid');
-    PRODUCTS.forEach((product) => {
-      const card = document.createElement('article');
-      card.className = 'product-card';
-      card.innerHTML = `
-        <span class="chip chip--gold">${product.status}</span>
-        <h3>${product.title}</h3>
-        <p class="product-card__desc">${product.description}</p>
-        <ul class="product-card__meta">
-          <li><span>Price</span><span class="ph" title="Placeholder, pricing to be confirmed">${product.price}</span></li>
-          <li><span>Licence</span><span>${product.licence}</span></li>
-        </ul>`;
-      const preview = sampleById(product.preview);
-      if (preview) {
-        card.appendChild(createAudioPlayer({
-          src: preview.src,
-          title: 'Preview',
-          category: 'Sample audio',
-          note: PLACEHOLDER_NOTE,
-          compact: true
-        }).root);
-      }
-      const action = document.createElement('button');
-      action.type = 'button';
-      action.className = 'btn btn--outline';
-      action.disabled = true;
-      action.textContent = 'Purchase unavailable during setup';
-      card.appendChild(action);
-      grid.appendChild(card);
-    });
-  </script>
+  <script type="module" src="/assets/js/shop.js"></script>
 </body>
 </html>
