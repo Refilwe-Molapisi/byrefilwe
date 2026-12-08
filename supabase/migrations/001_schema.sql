@@ -1,15 +1,13 @@
 -- Refilwe voiceover business: core relational schema
--- Run in the Supabase SQL editor in this order:
---   001_schema.sql -> 002_rls.sql -> 003_storage.sql -> 004_seed.sql
+-- Run order: 001_schema.sql -> 002_rls.sql -> 003_storage.sql -> 004_seed.sql
 
 create extension if not exists pgcrypto;
 
--- Reference number sequences (start at 1001 so references read naturally)
+-- 1. Reference number sequences
 create sequence if not exists public.enquiry_reference_seq start 1001;
 create sequence if not exists public.project_reference_seq start 1001;
 
--- updated_at maintenance ----------------------------------------------------
-
+-- 2. Updated_at maintenance helper
 create or replace function public.touch_updated_at()
 returns trigger
 language plpgsql
@@ -20,13 +18,11 @@ begin
 end;
 $$;
 
--- A. Profiles (authorised administrative users) ------------------------------
-
+-- 3. Profiles table
 create table if not exists public.profiles (
   id          uuid primary key references auth.users (id) on delete cascade,
   full_name   text        not null default '',
   email       text        not null default '',
-  role        text        not null default 'admin' check (role in ('admin')),
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
@@ -35,37 +31,70 @@ drop trigger if exists trg_profiles_touch on public.profiles;
 create trigger trg_profiles_touch before update on public.profiles
   for each row execute function public.touch_updated_at();
 
--- Nobody may change their own role through a client. Role changes happen
--- only from the service role (edge functions) or the SQL editor.
-create or replace function public.lock_profile_role()
+-- 4. Isolated Roles (prevents client-side privilege escalation)
+do $$
+begin
+  if not exists (select 1 from pg_type where typname = 'app_role' and typnamespace = 'public'::regnamespace) then
+    create type public.app_role as enum ('admin', 'client');
+  end if;
+end
+$$;
+
+create table if not exists public.user_roles (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null references auth.users (id) on delete cascade,
+  role       public.app_role not null default 'client',
+  created_at timestamptz not null default now(),
+  unique (user_id, role)
+);
+
+-- 5. Auto-sync profiles & studio owner admin assignment
+create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
 security definer
 set search_path = public
 as $$
-declare
-  claims jsonb;
-  caller_role text;
 begin
-  begin
-    claims := coalesce(current_setting('request.jwt.claims', true)::jsonb, '{}'::jsonb);
-    caller_role := coalesce(claims ->> 'role', '');
-  exception when others then
-    caller_role := '';
-  end;
-  if caller_role <> '' and caller_role <> 'service_role' and new.role <> old.role then
-    raise exception 'Role changes must be performed from the server or the SQL editor';
+  insert into public.profiles (id, full_name, email)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'full_name', ''),
+    coalesce(new.email, '')
+  )
+  on conflict (id) do update
+  set
+    email = excluded.email,
+    full_name = case when public.profiles.full_name = '' then excluded.full_name else public.profiles.full_name end;
+
+  if lower(coalesce(new.email, '')) = 'byrefilwe@icloud.com' then
+    insert into public.user_roles (user_id, role)
+    values (new.id, 'admin'::public.app_role)
+    on conflict (user_id, role) do nothing;
   end if;
+
   return new;
 end;
 $$;
 
-drop trigger if exists trg_profiles_lock_role on public.profiles;
-create trigger trg_profiles_lock_role before update on public.profiles
-  for each row execute function public.lock_profile_role();
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
 
--- B. Enquiries ----------------------------------------------------------------
+-- Backfill profile/roles for any existing auth user
+insert into public.profiles (id, full_name, email)
+select id, coalesce(raw_user_meta_data->>'full_name', ''), coalesce(email, '')
+from auth.users
+on conflict (id) do nothing;
 
+insert into public.user_roles (user_id, role)
+select id, 'admin'::public.app_role
+from auth.users
+where lower(email) = 'byrefilwe@icloud.com'
+on conflict (user_id, role) do nothing;
+
+-- 6. Enquiries table
 create table if not exists public.enquiries (
   id                      uuid primary key default gen_random_uuid(),
   reference_number        text unique,
@@ -87,7 +116,6 @@ create table if not exists public.enquiries (
                             'Converted to Project', 'Archived')),
   source                  text not null default 'work_with_me'
                           check (source in ('work_with_me', 'contact')),
-  -- Internal studio notes. Never exposed to the public.
   internal_notes          text,
   created_at              timestamptz not null default now(),
   updated_at              timestamptz not null default now()
@@ -118,8 +146,7 @@ drop trigger if exists trg_enquiries_touch on public.enquiries;
 create trigger trg_enquiries_touch before update on public.enquiries
   for each row execute function public.touch_updated_at();
 
--- C. Enquiry attachments ------------------------------------------------------
-
+-- 7. Enquiry attachments
 create table if not exists public.enquiry_attachments (
   id           uuid primary key default gen_random_uuid(),
   enquiry_id   uuid not null references public.enquiries (id) on delete cascade,
@@ -132,8 +159,7 @@ create table if not exists public.enquiry_attachments (
 
 create index if not exists idx_enquiry_attachments_enquiry on public.enquiry_attachments (enquiry_id);
 
--- D. Clients ------------------------------------------------------------------
-
+-- 8. Clients
 create table if not exists public.clients (
   id            uuid primary key default gen_random_uuid(),
   full_name     text not null default '',
@@ -146,17 +172,14 @@ create table if not exists public.clients (
   updated_at    timestamptz not null default now()
 );
 
--- Avoid duplicate client records for the same email address.
 create unique index if not exists uq_clients_email on public.clients (lower(email)) where email <> '';
-
 create index if not exists idx_clients_status on public.clients (client_status);
 
 drop trigger if exists trg_clients_touch on public.clients;
 create trigger trg_clients_touch before update on public.clients
   for each row execute function public.touch_updated_at();
 
--- E. Projects -----------------------------------------------------------------
-
+-- 9. Projects
 create table if not exists public.projects (
   id                  uuid primary key default gen_random_uuid(),
   project_reference   text unique,
@@ -202,8 +225,6 @@ drop trigger if exists trg_project_reference on public.projects;
 create trigger trg_project_reference before insert on public.projects
   for each row execute function public.assign_project_reference();
 
--- The outstanding balance is always agreed fee minus deposit, so the figure
--- can never drift out of sync.
 create or replace function public.recalculate_project_balance()
 returns trigger
 language plpgsql
@@ -222,8 +243,7 @@ drop trigger if exists trg_projects_touch on public.projects;
 create trigger trg_projects_touch before update on public.projects
   for each row execute function public.touch_updated_at();
 
--- F. Portfolio categories ------------------------------------------------------
-
+-- 10. Portfolio categories
 create table if not exists public.portfolio_categories (
   id            uuid primary key default gen_random_uuid(),
   name          text not null,
@@ -234,8 +254,7 @@ create table if not exists public.portfolio_categories (
   created_at    timestamptz not null default now()
 );
 
--- G. Audio samples ---------------------------------------------------------------
-
+-- 11. Audio samples
 create table if not exists public.audio_samples (
   id                 uuid primary key default gen_random_uuid(),
   title              text not null,
@@ -258,8 +277,7 @@ drop trigger if exists trg_audio_samples_touch on public.audio_samples;
 create trigger trg_audio_samples_touch before update on public.audio_samples
   for each row execute function public.touch_updated_at();
 
--- H. Deliverables ----------------------------------------------------------------
-
+-- 12. Deliverables
 create table if not exists public.deliverables (
   id           uuid primary key default gen_random_uuid(),
   project_id   uuid not null references public.projects (id) on delete cascade,
@@ -272,3 +290,12 @@ create table if not exists public.deliverables (
 );
 
 create index if not exists idx_deliverables_project on public.deliverables (project_id);
+
+-- 13. Grants for schema, tables, and sequences
+grant usage on schema public to anon, authenticated;
+grant all on all tables in schema public to authenticated;
+grant select, insert on public.enquiries to anon;
+grant select on public.portfolio_categories to anon;
+grant select on public.audio_samples to anon;
+grant usage, select on all sequences in schema public to anon, authenticated;
+  
