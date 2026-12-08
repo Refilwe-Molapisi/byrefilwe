@@ -55,6 +55,20 @@ async function main() {
     stats.appendChild(el(`
       <div class="stat-card"><div class="stat-card__num">${completedProjects}</div><div class="stat-card__label">Completed projects</div></div>`));
 
+    /* Quotations exist only after the 005 migration has run; missing table
+       degrades gracefully instead of breaking the overview. */
+    try {
+      const openQuotations = await count(
+        supabase,
+        supabase.from('quotations').select('*', { count: 'exact', head: true }).in('quotation_status', ['Draft', 'Sent', 'Viewed'])
+      );
+      stats.appendChild(el(`
+        <div class="stat-card"><div class="stat-card__num">${openQuotations}</div><div class="stat-card__label">Open quotations</div></div>`));
+    } catch (e) {
+      stats.appendChild(el(`
+        <div class="stat-card"><div class="stat-card__num">n/a</div><div class="stat-card__label">Open quotations, run the 005 migration</div></div>`));
+    }
+
     const columns = root.querySelector('.overview-columns');
 
     const recentCard = el('<div class="panel"><h2>Recent enquiries</h2><ul class="panel-list" data-recent></ul></div>');

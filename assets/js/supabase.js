@@ -74,6 +74,38 @@ export async function submitEnquiry(formData) {
 }
 
 /**
+ * Call a public Edge Function (no signed-in user). The function itself is
+ * the security boundary; for quotation actions the token in the payload is
+ * the credential.
+ * @param {string} name function slug
+ * @param {any} payload JSON body
+ */
+export async function callPublicFunction(name, payload) {
+  if (!isConfigured()) {
+    throw new Error('The online quotation service is not connected yet. Please contact the studio instead.');
+  }
+  const headers = {
+    'Content-Type': 'application/json',
+    apikey: cfg().supabaseAnonKey
+  };
+  let res;
+  try {
+    res = await fetch(`${functionsBase()}/${name}`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload || {})
+    });
+  } catch (e) {
+    throw new Error('The request could not be sent. Please check your connection and try again.');
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data || !data.ok) {
+    throw new Error((data && data.error) || 'The request could not be completed.');
+  }
+  return data;
+}
+
+/**
  * Call an administrator-only Edge Function with the current access token.
  * @param {string} name function slug
  * @param {any} payload JSON body

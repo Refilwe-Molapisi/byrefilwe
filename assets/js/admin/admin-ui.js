@@ -5,6 +5,7 @@
 const ADMIN_LINKS = [
   { href: '/admin/', label: 'Overview', key: 'overview' },
   { href: '/admin/enquiries', label: 'Enquiries', key: 'enquiries' },
+  { href: '/admin/quotations', label: 'Quotations', key: 'quotations' },
   { href: '/admin/clients', label: 'Clients', key: 'clients' },
   { href: '/admin/projects', label: 'Projects', key: 'projects' },
   { href: '/admin/portfolio', label: 'Portfolio', key: 'portfolio' }

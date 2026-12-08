@@ -1,0 +1,16 @@
+Fonts used for PDF quotation generation (self hosted copies).
+
+Cinzel Bold            Copyright (c) 2018, Impallari Type, optimized by Cyreal
+Fauna One Regular      Copyright (c) 2012, Eduardo Tunnicliffe
+
+Both typefaces are distributed under the SIL Open Font License 1.1, which
+permits redistribution and embedding (including in generated PDF documents)
+provided the licence text accompanies the fonts. The full licence text is
+published by Google Fonts and the Open Font License project:
+
+https://fonts.google.com/specimen/Cinzel/about
+https://fonts.google.com/specimen/Fauna+One/about
+https://openfontlicense.org/
+
+These files are embedded into client PDF quotations by the browser using
+jsPDF. The website itself loads the same fonts from Google Fonts.

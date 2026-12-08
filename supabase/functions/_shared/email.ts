@@ -10,6 +10,9 @@ export interface EmailContent {
   body?: string;
   closing: string;
   reference?: string;
+  /* Optional call to action rendered as a restrained button in HTML and as
+     a plain URL in the text version. */
+  link?: { href: string; label: string };
 }
 
 function esc(value: string): string {
@@ -54,6 +57,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
           <p style="margin:12px 0;color:#202323;font-size:14px;line-height:1.7;">${esc(content.intro)}</p>
           ${content.body ? `<p style="margin:12px 0;color:#202323;font-size:14px;line-height:1.7;">${esc(content.body).replace(/\n/g, '<br>')}</p>` : ''}
           ${rows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0;border-top:1px solid rgba(42,95,100,0.22);">${rowsHtml}</table>` : ''}
+          ${content.link ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 4px;"><tr><td align="center"><a href="${esc(content.link.href)}" style="display:inline-block;background:#F45140;color:#FFFFFF;text-decoration:none;font-family:Georgia,serif;font-size:14px;padding:12px 26px;border-radius:3px;">${esc(content.link.label)}</a></td></tr></table>` : ''}
           <p style="margin:16px 0 0;color:#202323;font-size:14px;line-height:1.7;">${esc(content.closing)}</p>
         </td></tr>
         <tr><td style="background:#202323;padding:16px 28px;color:rgba(248,246,241,0.65);font-size:12px;">
@@ -68,6 +72,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
   const textParts = [content.heading, content.reference ? `Enquiry reference: ${content.reference}` : '', content.intro]
     .concat(rows.map(([k, v]) => `${k}: ${v}`))
     .concat(content.body ? [content.body] : [])
+    .concat(content.link ? [`${content.link.label}: ${content.link.href}`] : [])
     .concat([content.closing]);
   const text = textParts.filter(Boolean).join('\n\n');
 

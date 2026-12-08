@@ -188,7 +188,10 @@ function openEnquiry(e) {
 
   /* Conversion actions */
   body.appendChild(el('<h3>Convert the enquiry</h3>'));
-  const convertWrap = el('<div class="inline-actions"><button type="button" class="btn btn--outline" data-create-client>Create or link client</button></div>');
+  const convertWrap = el(`<div class="inline-actions">
+    <button type="button" class="btn btn--outline" data-create-client>Create or link client</button>
+    <a class="btn btn--outline" href="/admin/quotation-editor?enquiry=${encodeURIComponent(e.id)}" data-draft-quote>Draft quotation</a>
+  </div>`);
   body.appendChild(convertWrap);
   const clientMsg = el('<p class="muted" data-client-msg style="margin-top:0.6rem;"></p>');
   body.appendChild(clientMsg);
