@@ -1,21 +1,17 @@
--- Refilwe: storage buckets and access policies.
+-- Refilwe: storage object access policies.
 -- Run after 002_rls.sql.
---
--- Buckets are private. Public streaming is granted per folder:
---   portfolio-audio/public/*  -> readable by anyone (published samples)
---   portfolio-audio/drafts/*  -> administrators only (unpublished)
--- Enquiry attachments and project deliverables never have public policies;
--- administrators reach them through short lived signed URLs.
+-- Note: Buckets (portfolio-audio, enquiry-attachments, project-deliverables)
+-- should be created through the Supabase dashboard or storage API.
 
-insert into storage.buckets (id, name, public, file_size_limit)
+-- Attempt bucket creation if permissions allow
+insert into storage.buckets (id, name, public)
 values
-  ('portfolio-audio', 'portfolio-audio', false, 26214400),
-  ('enquiry-attachments', 'enquiry-attachments', false, 10485760),
-  ('project-deliverables', 'project-deliverables', false, 104857600)
+  ('portfolio-audio', 'portfolio-audio', false),
+  ('enquiry-attachments', 'enquiry-attachments', false),
+  ('project-deliverables', 'project-deliverables', false)
 on conflict (id) do nothing;
 
--- Portfolio audio ------------------------------------------------------------
-
+-- Portfolio audio: public streaming for /public/*, admin for everything
 drop policy if exists "portfolio_audio_public_read" on storage.objects;
 create policy "portfolio_audio_public_read" on storage.objects
   for select to anon, authenticated
@@ -30,16 +26,14 @@ create policy "portfolio_audio_admin_all" on storage.objects
   using (bucket_id = 'portfolio-audio' and public.is_admin())
   with check (bucket_id = 'portfolio-audio' and public.is_admin());
 
--- Enquiry attachments ----------------------------------------------------------
-
+-- Enquiry attachments: admin access only
 drop policy if exists "enquiry_attachments_admin_all" on storage.objects;
 create policy "enquiry_attachments_admin_all" on storage.objects
   for all to authenticated
   using (bucket_id = 'enquiry-attachments' and public.is_admin())
   with check (bucket_id = 'enquiry-attachments' and public.is_admin());
 
--- Project deliverables -------------------------------------------------------------
-
+-- Project deliverables: admin access only
 drop policy if exists "project_deliverables_admin_all" on storage.objects;
 create policy "project_deliverables_admin_all" on storage.objects
   for all to authenticated
