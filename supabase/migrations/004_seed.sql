@@ -9,4 +9,8 @@ values
   ('Documentary',         'documentary', 'Documentary and long form storytelling narration.', 4, true),
   ('IVR',                 'ivr',         'Telephone greetings, menus and on hold messaging.', 5, true),
   ('Other creative work', 'other',       'Character work and creative recordings outside the standard categories.', 6, true)
-on conflict (slug) do nothing;
+on conflict (slug) do update set
+  name = excluded.name,
+  description = excluded.description,
+  display_order = excluded.display_order,
+  active = excluded.active;
